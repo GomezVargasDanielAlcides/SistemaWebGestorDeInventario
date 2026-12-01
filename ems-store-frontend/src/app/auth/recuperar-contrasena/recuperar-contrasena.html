@@ -6,10 +6,10 @@
     <form (ngSubmit)="guardar()" #form="ngForm">
       <label for="nueva">Nueva contraseña</label>
       <input id="nueva" name="nueva" type="password" [(ngModel)]="nueva" autocomplete="new-password" required
-        maxlength="72" />
+        minlength="8" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,72}" />
       <label for="confirmar">Confirmar contraseña</label>
       <input id="confirmar" name="confirmar" type="password" [(ngModel)]="confirmar" autocomplete="new-password"
-        required maxlength="72" />
+        required minlength="8" maxlength="72" />
       <p class="ayuda-clave">Usa 8 o más caracteres, con mayúscula, minúscula, número y símbolo.</p>
       @if (error) { <p class="login__error" role="alert">{{ error }}</p> }
       @if (mensaje) { <p class="login__mensaje" role="status">{{ mensaje }}</p> }
@@ -21,7 +21,7 @@
     <p class="ayuda-clave">Ingresa el correo asociado a tu cuenta y te enviaremos un enlace para cambiarla.</p>
     <form (ngSubmit)="solicitar()" #form="ngForm">
       <label for="correo">Correo electrónico</label>
-      <input id="correo" name="correo" type="email" [(ngModel)]="correo" autocomplete="email" required />
+      <input id="correo" name="correo" type="email" [(ngModel)]="correo" autocomplete="email" required maxlength="254" />
       @if (error) { <p class="login__error" role="alert">{{ error }}</p> }
       @if (mensaje) { <p class="login__mensaje" role="status">{{ mensaje }}</p> }
       <button class="login__boton" type="submit" [disabled]="form.invalid || cargando">{{ cargando ? 'Enviando...' :

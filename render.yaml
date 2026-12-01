@@ -14,9 +14,11 @@ services:
         sync: false
       - key: JWT_SECRET
         sync: false
-      - key: APP_FRONTEND_URL
+      - key: FRONTEND_URL
         sync: false
-      - key: MAIL_USERNAME
+      - key: RESEND_API_KEY
         sync: false
-      - key: MAIL_PASSWORD
+      - key: MAIL_FROM
+        sync: false
+      - key: EMAIL_ENCRYPTION_KEY
         sync: false

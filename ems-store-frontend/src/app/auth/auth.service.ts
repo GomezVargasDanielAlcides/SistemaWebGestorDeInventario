@@ -28,11 +28,11 @@ export class AuthService {
   }
 
   solicitarRecuperacion(correo: string): Observable<{ mensaje: string }> {
-    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/forgot-password`, { correo });
+    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/forgot-password`, { email: correo });
   }
 
   restablecerContrasena(token: string, nueva: string): Observable<{ mensaje: string }> {
-    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/reset-password`, { token, nueva });
+    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/reset-password`, { token, newPassword: nueva });
   }
 
   cerrarSesion(): void {
